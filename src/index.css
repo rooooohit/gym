@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-heading: "Poppins", system-ui, sans-serif;
+  --color-neon: #39ff14;
+  --color-neon-soft: #8cff66;
+  --color-obsidian: #070709;
+  --color-charcoal: #111217;
+  --color-slate-surface: #181a21;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: transparent;
+    color: #ffffff;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: transparent;
+    color: #f4f4f6;
+    overflow-x: hidden;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0px 1000px #090a0e inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.neon-glow {
+  box-shadow: 0 0 24px rgba(57, 255, 20, 0.25), 0 0 4px rgba(57, 255, 20, 0.45);
+}
+
+.neon-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(57, 255, 20, 0.42), 0 0 8px rgba(57, 255, 20, 0.6);
+}
+
+.neon-text-glow {
+  text-shadow: 0 0 24px rgba(57, 255, 20, 0.35);
+}
+
+.glass-panel {
+  background: rgba(14, 16, 22, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dark-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* 3D Tilt utilities for images, cards, and kinetic words */
+.tilt-card {
+  transform-style: preserve-3d;
+}
+
+.tilt-card:hover {
+  will-change: transform;
+}
+
+.tilt-pop-sm {
+  transform: translateZ(16px);
+}
+
+.tilt-pop-md {
+  transform: translateZ(26px);
+}
+
+.tilt-pop-lg {
+  transform: translateZ(38px);
+}
+
+.tilt-word {
+  display: inline-block;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s ease,
+    text-shadow 0.22s ease;
+}
+
+.tilt-word:hover {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .tilt-word {
+    transform: none !important;
+    transition: none !important;
+  }
+  .tilt-pop-sm,
+  .tilt-pop-md,
+  .tilt-pop-lg {
+    transform: none !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272935;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #39ff14;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
